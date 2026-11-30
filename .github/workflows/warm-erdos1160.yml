@@ -1,0 +1,62 @@
+name: Warm pinned Erdos 1160 dependencies
+
+on:
+  push:
+    branches:
+      - research/erdos1160-aut-moment
+    paths:
+      - .github/workflows/warm-erdos1160.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1160*.lean
+      - name: Install pinned project and Lean
+        run: |
+          mkdir -p .oma
+          git clone --filter=blob:none --no-checkout https://github.com/google-deepmind/formal-conjectures.git .oma/formal-conjectures
+          git -C .oma/formal-conjectures checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            ~/.cache/mathlib
+            .oma/formal-conjectures/.lake
+          key: erdos1160-lean4331-fc9097e2f-v1
+      - name: Fetch pinned Mathlib cache
+        working-directory: .oma/formal-conjectures
+        run: |
+          lean --version
+          lake exe cache get
+      - name: Build the target's imported definitions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, shutil
+          fc = Path('.oma/formal-conjectures')
+          dest = fc / 'OMAReductions'
+          dest.mkdir(exist_ok=True)
+          for p in sorted(Path('reductions').glob('*.lean')):
+              module = 'R_' + re.sub(r'[^A-Za-z0-9]', '_', p.stem) + '.lean'
+              shutil.copyfile(p, dest / module)
+          lakefile = fc / 'lakefile.toml'
+          with lakefile.open('a') as f:
+              f.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          cd .oma/formal-conjectures
+          lake build OMAReductions.R_Erdos1160_erdos_1160_variants_sum_R2_H2_R1_H3_R1_H2_R1_H2_R1
