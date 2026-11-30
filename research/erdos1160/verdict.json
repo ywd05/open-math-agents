@@ -1,0 +1,22 @@
+{
+  "file": "reductions/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R2.lean",
+  "type": "reduction",
+  "problem": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R2",
+  "hypotheses": [
+    "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  Nat.card (Σ x : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n      {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}),\n      (Fin t → MulAut (Quotient.out x.1 : FiniteGrp.{0}))) ^ 27 * 2 ^ (8 * b ^ 2) ≤\n    2 ^ (2 * b ^ 3 + 6 * t * b ^ 2 + C * (b + 1))",
+    "∃ C : ℕ, ∀ b : ℕ,\n  g (2 ^ b) ^ 27 * 2 ^ (10 * b ^ 2) ≤ 2 ^ (2 * b ^ 3 + C * (b + 1))"
+  ],
+  "module": "OMAReductions.R_Erdos1160_erdos_1160_variants_sum_R2_H2_R1_H3_R1_H2_R1_H2_R1_H2_R2",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_Erdos1160_erdos_1160_variants_sum_R2_H2_R1_H3_R1_H2_R1_H2_R1_H2_R2.main",
+  "imports": "OMAReductions.R_Erdos1160_erdos_1160_variants_sum_R2_H2_R1_H3_R1_H2_R1_H2_R1",
+  "errors": [],
+  "target": "OMA.R_Erdos1160_erdos_1160_variants_sum_R2_H2_R1_H3_R1_H2_R1_H2_R1.H2",
+  "prerequisite": "reductions/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.lean",
+  "needsReduction": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "OMASubmission_2401.lean:92:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_2401.lean:95:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n'OMA.R_Erdos1160_erdos_1160_variants_sum_R2_H2_R1_H3_R1_H2_R1_H2_R1_H2_R2.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+}
