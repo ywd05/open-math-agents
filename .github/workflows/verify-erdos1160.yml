@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - research/erdos1160-aut-moment
-    paths:
-      - reductions/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R2.lean
-      - .github/workflows/verify-erdos1160.yml
   workflow_dispatch:
 
 permissions:
