@@ -1,0 +1,70 @@
+name: Verify Erdos 1160 automorphism moment
+
+on:
+  push:
+    branches:
+      - research/erdos1160-aut-moment
+    paths:
+      - reductions/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R2.lean
+      - .github/workflows/verify-erdos1160.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      SUBMISSION_FILE: reductions/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2.R2.lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/check.sh
+            /tools/lint.py
+            /tools/oma_audit.lean
+            /tools/large_proofs.txt
+            /data/catalog.json
+            /reductions/Erdos1160*.lean
+      - name: Check submission format
+        run: python3 tools/lint.py "$SUBMISSION_FILE" data/catalog.json
+      - name: Install pinned project and Lean
+        run: |
+          mkdir -p .oma
+          git clone --filter=blob:none --no-checkout https://github.com/google-deepmind/formal-conjectures.git .oma/formal-conjectures
+          git -C .oma/formal-conjectures checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            ~/.cache/mathlib
+            .oma/formal-conjectures/.lake
+          key: erdos1160-lean4331-fc9097e2f-v1
+      - name: Fetch pinned Mathlib cache
+        working-directory: .oma/formal-conjectures
+        run: |
+          lean --version
+          lake exe cache get
+      - name: Run official checker and axiom audit
+        run: |
+          status=0
+          bash tools/check.sh "$SUBMISSION_FILE" .oma/verdict.json 2>&1 | tee .oma/check.log || status=$?
+          if test -f .oma/verdict.json; then cat .oma/verdict.json; fi
+          exit "$status"
+      - name: Preserve verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos1160-lean-verdict
+          path: |
+            .oma/verdict.json
+            .oma/check.log
+          if-no-files-found: warn
