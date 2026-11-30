@@ -1,0 +1,32 @@
+start_n=5 N=1000000 middle_prime_strict_upper_bound=1000002000001
+small_middle_primes_checked=8
+empty_cells=0 singleton_cells=6 cells_with_two_witnesses=1999986
+total_cells=1999992 expected_cells=1999992
+last_singleton_cell_n=17
+largest_first_witness_offset=359 largest_second_witness_offset=419
+counterexamples=0
+elapsed_seconds=2.86194
+start_n=1000001 N=4000000 middle_prime_strict_upper_bound=16000008000001
+small_middle_primes_checked=0
+empty_cells=0 singleton_cells=0 cells_with_two_witnesses=6000000
+total_cells=6000000 expected_cells=6000000
+last_singleton_cell_n=0
+largest_first_witness_offset=388 largest_second_witness_offset=452
+counterexamples=0
+elapsed_seconds=10.4413
+start_n=4000001 N=7000000 middle_prime_strict_upper_bound=49000014000001
+small_middle_primes_checked=0
+empty_cells=0 singleton_cells=0 cells_with_two_witnesses=6000000
+total_cells=6000000 expected_cells=6000000
+last_singleton_cell_n=0
+largest_first_witness_offset=541 largest_second_witness_offset=561
+counterexamples=0
+elapsed_seconds=11.1101
+start_n=7000001 N=10000000 middle_prime_strict_upper_bound=100000020000001
+small_middle_primes_checked=0
+empty_cells=0 singleton_cells=0 cells_with_two_witnesses=6000000
+total_cells=6000000 expected_cells=6000000
+last_singleton_cell_n=0
+largest_first_witness_offset=499 largest_second_witness_offset=515
+counterexamples=0
+elapsed_seconds=11.6096
