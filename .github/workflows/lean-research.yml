@@ -32,8 +32,17 @@ jobs:
           printf '\n#print axioms A063535HalfCell.two_witnesses_safe\n' >> ResearchCheck.lean
           lake env lean ResearchCheck.lean 2>&1 | tee "$RUNNER_TEMP/lean-check.log"
           python3 -c 'import re,sys; s=open(sys.argv[1]).read(); m=re.search(r"depends on axioms: \[([^\]]*)\]",s); assert (m and set(x.strip() for x in m.group(1).split(",")) <= {"propext","Classical.choice","Quot.sound"}) or "does not depend on any axioms" in s, "Unexpected axiom audit"' "$RUNNER_TEMP/lean-check.log"
+      - name: Check R3 with upstream project checker
+        run: |
+          git clone --depth 1 https://github.com/lefttosolve2/open-math-agents.git "$RUNNER_TEMP/oma-upstream"
+          cd "$RUNNER_TEMP/oma-upstream"
+          cp "$GITHUB_WORKSPACE/research/oeis-a063535-halfcell/oeis-a063535.R3.lean" reductions/oeis-a063535.R3.lean
+          OMA_FC="$RUNNER_TEMP/fc" bash tools/check.sh reductions/oeis-a063535.R3.lean "$RUNNER_TEMP/r3-verdict.json" || { cat "$RUNNER_TEMP/r3-verdict.json"; exit 1; }
+          cat "$RUNNER_TEMP/r3-verdict.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lean-check-log
-          path: ${{ runner.temp }}/lean-check.log
+          path: |
+            ${{ runner.temp }}/lean-check.log
+            ${{ runner.temp }}/r3-verdict.json
