@@ -1,0 +1,26 @@
+name = "finite_moment_proof"
+version = "0.1.0"
+defaultTargets = ["FiniteMomentRank", "FiniteMomentKernel", "FiniteMomentRecovery", "FiniteMomentWeights", "FiniteMomentIdentification", "ProofContract"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "FiniteMomentRank"
+
+[[lean_lib]]
+name = "FiniteMomentRecovery"
+
+[[lean_lib]]
+name = "FiniteMomentKernel"
+
+[[lean_lib]]
+name = "FiniteMomentWeights"
+
+[[lean_lib]]
+name = "FiniteMomentIdentification"
+
+[[lean_lib]]
+name = "ProofContract"

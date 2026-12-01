@@ -1,0 +1,233 @@
+{
+  "status": "VERIFIED",
+  "verification": "Lean kernel compilation and complete declared axiom audit",
+  "external_platform_submission": false,
+  "utc_time": "2026-12-01T11:47:38.512064+00:00",
+  "elapsed_seconds": 36.233,
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorem_count": 38,
+  "axioms": {
+    "FiniteMomentRank.powerMatrix_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.weightedPowerMatrix_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_eq_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.finite_positive_moment_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_eq_vandermonde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_det_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_det_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_isUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_zero_size_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_no_atoms_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.hankelMatrix_mulVec_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.eval_monicFromCoeffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.monicFromCoeffs_monic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.monicFromCoeffs_natDegree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.nodePolynomial_monic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.nodePolynomial_natDegree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.nodePolynomial_eval_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.nodePolynomial_eq_monicFromCoeffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.residual_moment_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.momentSystem_iff_node_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.coeffs_unique_of_node_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.existsUnique_momentSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.monicFromCoeffs_eq_nodePolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.recoveredPolynomial_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.momentSystem_of_moments_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.nodePolynomial_eq_of_moments_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.weights_eq_of_moments_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.weights_eq_of_matching_nodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.range_eq_of_nodePolynomial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.exists_equiv_matching_nodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMomentRank.finite_moment_identification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ProofContract.complete_rank_and_psd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ProofContract.complete_polynomial_recovery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ProofContract.complete_model_identification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sources": {
+    "FiniteMomentRank.lean": {
+      "bytes": 7665,
+      "sha256": "1d7cffcfc6d4c7ea8b4e2f68989d117442a1fd163af5a7dfc22b630bfe2901a2"
+    },
+    "FiniteMomentKernel.lean": {
+      "bytes": 1232,
+      "sha256": "c78da51021843c61c41634d10e9b73a475b135964d820d510261b0f58037c35a"
+    },
+    "FiniteMomentRecovery.lean": {
+      "bytes": 8552,
+      "sha256": "14b3891f0118c77c2ffca489dcd3172f8dbd23eea61cca77eee5cce4d7a40906"
+    },
+    "FiniteMomentWeights.lean": {
+      "bytes": 1756,
+      "sha256": "d9a806df54c34f3885b4e478a735fc9b7c7ad8b2a0a192572f48d24ade8f9b61"
+    },
+    "FiniteMomentIdentification.lean": {
+      "bytes": 3080,
+      "sha256": "69295785e6dae29af83cf1175c34c5ee16024b2887a4d3bba26675e2df92277c"
+    },
+    "ProofContract.lean": {
+      "bytes": 2189,
+      "sha256": "c0b51c324cc7723ea0d5687b224827f10e0cb0eeab2ae1dd618c9a9235081089"
+    }
+  }
+}
